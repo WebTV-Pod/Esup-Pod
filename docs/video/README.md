@@ -107,8 +107,12 @@ A video passes through the following states:
 
 When video access tokens are enabled, token responses include `token_url` and
 `embed_url`. The latter points to the frontend route
-`/video/embed/{token}/`, which must validate the token through
-`GET /api/tokens/resolve/{token}/` before displaying the player.
+`/video/embed/{token}/` (both are built from `FRONT_URL`). The embed route
+validates the token through `GET /api/tokens/resolve/{token}/`, which returns the
+video slug. The frontend then sends the token in the `X-Video-Token` header on
+`GET /api/videos/{slug}/` and `POST /api/videos/{slug}/create-stream-token/` to
+read videos that are not public. `GET /api/tokens/?video={id}` lists the tokens of
+one video.
 
 ## Further Reading
 

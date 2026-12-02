@@ -7,10 +7,29 @@ validate it server-side so a valid token grants access to *its* video only.
 
 import uuid
 
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiParameter
+
 from src.apps.video.conf import video_settings
 from src.apps.video.models import VideoAccessToken
 
 SHARE_TOKEN_HEADER = "X-Video-Token"
+
+# Documents the header in the Swagger/OpenAPI schema of the endpoints that honor it.
+SHARE_TOKEN_OPENAPI_PARAMETER = OpenApiParameter(
+    name=SHARE_TOKEN_HEADER,
+    type=OpenApiTypes.UUID,
+    location=OpenApiParameter.HEADER,
+    required=False,
+    description=(
+        "Share token (`token` field of a VideoAccessToken, found in the `?token=` "
+        "parameter of a share link or in the path of an embed link). When valid, "
+        "active and not expired, it grants access to **its own video only**, even "
+        "if the video is a draft, restricted, password-protected or limited to "
+        "groups. An invalid token is ignored: the request is then handled as if no "
+        "token was sent (typically 404 for an anonymous user)."
+    ),
+)
 
 
 def extract_share_token(request) -> uuid.UUID | None:

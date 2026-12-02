@@ -81,7 +81,8 @@ class VideoAccessTokenTests(APITestCase):
         self.assertIn("token", response.data)
         self.assertEqual(
             response.data["embed_url"],
-            f"http://testserver/video/embed/{response.data['token']}/",
+            f"{video_settings.front_url.rstrip('/')}"
+            f"/video/embed/{response.data['token']}/",
         )
 
     def test_non_owner_cannot_create_token(self):
@@ -261,7 +262,7 @@ class VideoAccessTokenAccessTests(APITestCase):
         reload_urlconf()
 
     def _get(self, video, token=None):
-        """Helper to GET a video detail with optional token header."""
+        """GETs a video, optionally sending the share token header."""
         headers = {"HTTP_X_VIDEO_TOKEN": str(token)} if token else {}
         return self.client.get(f"/api/videos/{video.slug}/", **headers)
 

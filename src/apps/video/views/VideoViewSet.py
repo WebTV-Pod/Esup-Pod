@@ -36,6 +36,7 @@ from src.apps.video.models import Video, ViewCount
 from src.apps.video.permissions import IsOwnerOrCoOwnerOrChannelCollaborator
 from src.apps.video.serializers import DublinCoreSerializer, VideoSerializer
 from src.apps.video.services.access_tokens import (
+    SHARE_TOKEN_OPENAPI_PARAMETER,
     has_valid_share_token,
     share_token_video_ids,
 )
@@ -46,6 +47,11 @@ logger = logging.getLogger(__name__)
 
 
 @extend_schema_view(
+    retrieve=extend_schema(
+        summary="Retrieve a video",
+        description="Retrieve a video by slug. Send the `X-Video-Token` header to access a private video through a share or embed link.",
+        parameters=[SHARE_TOKEN_OPENAPI_PARAMETER],
+    ),
     list=extend_schema(
         summary="List videos",
         description="Retrieve a list of videos. This endpoint supports advanced multi-value filtering. You can pass multiple values for the same parameter (e.g., `?tags__name=python&tags__name=django` or `?discipline=1&discipline=2`). Supported multi-value fields: `tags__name`, `tags__slug`, `type__slug`, `cursus__slug`, `discipline`, `status`, and `owner__username`.",
@@ -296,6 +302,7 @@ class VideoViewSet(viewsets.ModelViewSet):
 
     @extend_schema(
         summary="Create an ephemeral stream token",
+        parameters=[SHARE_TOKEN_OPENAPI_PARAMETER],
         responses={
             200: OpenApiResponse(
                 description="Token generated successfully.",

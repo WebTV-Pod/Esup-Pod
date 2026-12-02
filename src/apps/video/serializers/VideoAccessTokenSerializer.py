@@ -6,6 +6,8 @@ from datetime import timedelta
 
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from src.apps.video.conf import video_settings
@@ -48,21 +50,22 @@ class VideoAccessTokenSerializer(serializers.ModelSerializer):
             "embed_url",
         ]
 
+    @extend_schema_field(OpenApiTypes.BOOL)
     def get_is_valid(self, obj):
         """Returns whether the token is currently valid."""
         return obj.is_valid()
 
+    @extend_schema_field(OpenApiTypes.URI)
     def get_token_url(self, obj):
         """Builds the frontend URL for accessing the video via this token."""
         front_url = video_settings.front_url.rstrip("/")
         return f"{front_url}/video/{obj.video.slug}/?token={obj.token}"
 
+    @extend_schema_field(OpenApiTypes.URI)
     def get_embed_url(self, obj):
-        """Builds the absolute URL for embedding the video via this token."""
-        request = self.context.get("request")
-        if request:
-            return request.build_absolute_uri(f"/video/embed/{obj.token}/")
-        return f"/video/embed/{obj.token}/"
+        """Builds the frontend URL of the embeddable player for this token."""
+        front_url = video_settings.front_url.rstrip("/")
+        return f"{front_url}/video/embed/{obj.token}/"
 
     def validate_expires_at(self, value):
         """Ensures the expiry date is in the future and within max validity."""

@@ -4,7 +4,8 @@ Esup-Pod - VideoAccessToken viewset.
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.utils.translation import gettext_lazy as _
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
 from rest_framework import permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied
@@ -15,6 +16,20 @@ from src.apps.video.models import VideoAccessToken
 from src.apps.video.serializers import VideoAccessTokenSerializer
 
 
+@extend_schema_view(
+    list=extend_schema(
+        summary="List my access tokens",
+        parameters=[
+            OpenApiParameter(
+                name="video",
+                type=OpenApiTypes.INT,
+                location=OpenApiParameter.QUERY,
+                required=False,
+                description="Only return the tokens of this video (video id).",
+            )
+        ],
+    ),
+)
 class VideoAccessTokenViewSet(viewsets.ModelViewSet):
     """
     ViewSet for managing video access tokens.
