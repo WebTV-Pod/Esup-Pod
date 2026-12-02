@@ -261,6 +261,7 @@ class VideoAccessTokenAccessTests(APITestCase):
         reload_urlconf()
 
     def _get(self, video, token=None):
+        """Helper to GET a video detail with optional token header."""
         headers = {"HTTP_X_VIDEO_TOKEN": str(token)} if token else {}
         return self.client.get(f"/api/videos/{video.slug}/", **headers)
 
