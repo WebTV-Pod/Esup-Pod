@@ -56,7 +56,7 @@ logger = logging.getLogger(__name__)
     list=extend_schema(
         summary="List videos",
         description="Retrieve a list of videos. This endpoint supports advanced multi-value filtering. You can pass multiple values for the same parameter (e.g., `?tags__name=python&tags__name=django` or `?discipline=1&discipline=2`). Supported multi-value fields: `tags__name`, `tags__slug`, `type__slug`, `cursus__slug`, `discipline`, `status`, and `owner__username`.",
-    )
+    ),
 )
 class VideoViewSet(viewsets.ModelViewSet):
     """
@@ -159,11 +159,7 @@ class VideoViewSet(viewsets.ModelViewSet):
                     Q(pk__in=visible.values("pk")) | Q(pk__in=token_video_ids)
                 )
 
-        return (
-            visible.filter(id__in=qs)
-            .prefetch_related(*prefetched)
-            .distinct()
-        )
+        return visible.filter(id__in=qs).prefetch_related(*prefetched).distinct()
 
     def get_authenticators(self):
         """Return the list of authenticators that this view can use."""
