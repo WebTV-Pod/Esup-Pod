@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "src.apps.layout",
     "src.apps.migration",
     "src.apps.import_video",
+    "src.apps.featured_video",
 ]
 
 MIDDLEWARE = [
