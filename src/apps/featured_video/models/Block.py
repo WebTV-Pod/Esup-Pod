@@ -11,9 +11,12 @@ class Block(models.Model):
 
     title = models.CharField(max_length=255)
     block_type = models.ForeignKey("BlockType", on_delete=models.CASCADE)
+    max_items = models.PositiveIntegerField()
+    is_active = models.BooleanField(default=True)
+    configuration = models.JSONField(default=dict)
 
     def __str__(self):
-        return self.title
+        return f"title={self.title}, block_type={self.block_type}, max_items={self.max_items}, is_active={self.is_active}, configuration={self.configuration}"
 
     class Meta:
         """Meta for Block model"""

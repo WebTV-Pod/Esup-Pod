@@ -14,5 +14,5 @@ class BlockSerializer(serializers.ModelSerializer):
         """Meta for Block Serializer."""
 
         model = Block
-        fields = ["id", "title", "block_type"]
+        fields = ["id", "title", "block_type", "max_items", "is_active", "configuration"]
         read_only_fields = ["id"]

@@ -7,7 +7,7 @@ from rest_framework import serializers
 from apps.featured_video.models import PageBlock
 
 
-class PageSerializer(serializers.ModelSerializer):
+class PageBlockSerializer(serializers.ModelSerializer):
     """Serializer for the PageBlock model."""
 
     class Meta:
