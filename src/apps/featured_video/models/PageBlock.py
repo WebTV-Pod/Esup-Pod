@@ -15,9 +15,6 @@ class PageBlock(models.Model):
     block = models.ForeignKey(Block, on_delete=models.CASCADE)
     position = models.PositiveIntegerField(default=0)
 
-    def __str__(self):
-        return self.title
-
     class Meta:
         """Meta for PageBlock model"""
 
