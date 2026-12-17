@@ -14,6 +14,7 @@ class BlockVideo(models.Model):
     block = models.ForeignKey(Block, on_delete=models.CASCADE)
     video = models.ForeignKey(Video, on_delete=models.CASCADE)
     position = models.PositiveIntegerField(default=0)
+    is_highlighted = models.BooleanField(default=False)
 
     def __str__(self):
         return self.title
