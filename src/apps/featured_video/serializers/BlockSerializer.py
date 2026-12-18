@@ -15,15 +15,21 @@ class VideoSummarySerializer(serializers.ModelSerializer):
     """Compact representation of a video embedded in a page block."""
 
     class Meta:
+        """Define the compact video fields."""
+
         model = Video
         fields = ["id", "title", "slug"]
 
 
 class BlockSerializer(serializers.ModelSerializer):
+    """Serialize a block with its visible videos."""
+
     type = serializers.CharField(source="block_type.label", read_only=True)
     videos = serializers.SerializerMethodField()
 
     class Meta:
+        """Define the fields exposed for a block."""
+
         model = Block
         fields = [
             "id",
@@ -37,6 +43,7 @@ class BlockSerializer(serializers.ModelSerializer):
 
     @extend_schema_field(VideoSummarySerializer(many=True))
     def get_videos(self, block):
+        """Return the block's visible videos, respecting its type and item limit."""
         request = self.context.get("request")
         user = request.user if request is not None else AnonymousUser()
         visible_videos = Video.objects.visible_for(user)

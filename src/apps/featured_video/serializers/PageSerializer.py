@@ -30,11 +30,14 @@ class PageSerializer(serializers.ModelSerializer):
     blocks = serializers.SerializerMethodField()
 
     class Meta:
+        """Define the fields exposed for a page."""
+
         model = Page
         fields = ["id", "title", "url", "blocks"]
 
     @extend_schema_field(PageBlockResponseSerializer(many=True))
     def get_blocks(self, page):
+        """Return the page's active blocks ordered by their configured position."""
         page_blocks = (
             page.pageblock_set.filter(block__is_active=True)
             .select_related("block", "block__block_type")

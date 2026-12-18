@@ -1,4 +1,4 @@
-"""Django admin configuration for featured video pages and blocks."""
+"""Esup-Pod - Django admin configuration for featured video pages and blocks."""
 
 from django.contrib import admin
 
@@ -34,6 +34,8 @@ class BlockVideoInline(admin.TabularInline):
 
 @admin.register(Page)
 class PageAdmin(admin.ModelAdmin):
+    """Admin configuration for pages and their block associations."""
+
     list_display = ("title", "url")
     search_fields = ("title", "url")
     inlines = (PageBlockInline,)
@@ -41,6 +43,8 @@ class PageAdmin(admin.ModelAdmin):
 
 @admin.register(Block)
 class BlockAdmin(admin.ModelAdmin):
+    """Admin configuration for blocks and their associated videos."""
+
     list_display = ("title", "block_type", "max_items", "is_active")
     list_filter = ("is_active", "block_type")
     search_fields = ("title",)
@@ -50,12 +54,16 @@ class BlockAdmin(admin.ModelAdmin):
 
 @admin.register(BlockType)
 class BlockTypeAdmin(admin.ModelAdmin):
+    """Admin configuration for block types."""
+
     list_display = ("code", "label")
     search_fields = ("label",)
 
 
 @admin.register(PageBlock)
 class PageBlockAdmin(admin.ModelAdmin):
+    """Admin configuration for page-to-block associations."""
+
     list_display = ("page", "block", "position")
     list_filter = ("page",)
     search_fields = ("page__title", "block__title")
@@ -64,6 +72,8 @@ class PageBlockAdmin(admin.ModelAdmin):
 
 @admin.register(BlockVideo)
 class BlockVideoAdmin(admin.ModelAdmin):
+    """Admin configuration for block-to-video associations."""
+
     list_display = ("block", "video", "position", "is_highlighted")
     list_filter = ("is_highlighted",)
     search_fields = ("block__title", "video__title")
@@ -72,6 +82,8 @@ class BlockVideoAdmin(admin.ModelAdmin):
 
 @admin.register(VideoSuggestion)
 class VideoSuggestionAdmin(admin.ModelAdmin):
+    """Admin configuration for video suggestions."""
+
     list_display = ("video", "date_suggestion")
     search_fields = ("video__title",)
     autocomplete_fields = ("video",)

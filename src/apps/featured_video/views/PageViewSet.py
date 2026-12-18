@@ -1,3 +1,5 @@
+"""Esup-Pod - Page API view."""
+
 from django.shortcuts import get_object_or_404
 from django.utils.translation import gettext_lazy as _
 from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema
@@ -37,6 +39,7 @@ class PageViewSet(APIView):
         },
     )
     def get(self, request):
+        """Return the page matching the required URL query parameter."""
         url = request.query_params.get("url")
 
         if not url:
