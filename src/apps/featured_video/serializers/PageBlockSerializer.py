@@ -4,7 +4,7 @@ Esup-Pod - Serializer for the PageBlock model.
 
 from rest_framework import serializers
 
-from apps.featured_video.models import PageBlock
+from src.apps.featured_video.models import PageBlock
 
 
 class PageBlockSerializer(serializers.ModelSerializer):

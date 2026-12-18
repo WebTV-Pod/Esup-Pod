@@ -4,7 +4,7 @@ Esup-Pod - Serializer for the BlockType model.
 
 from rest_framework import serializers
 
-from apps.featured_video.models import BlockType
+from src.apps.featured_video.models import BlockType
 
 
 class BlockTypeSerializer(serializers.ModelSerializer):

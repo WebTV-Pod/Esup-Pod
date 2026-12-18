@@ -51,6 +51,7 @@ urlpatterns = [
         name="swagger-ui",
     ),
     path("api/redoc/", SpectacularRedocView.as_view(url_name="schema"), name="redoc"),
+    path("api/", include("src.apps.featured_video.urls")),
 ]
 
 if auth_settings.use_cas:

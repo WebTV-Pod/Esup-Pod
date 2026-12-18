@@ -4,7 +4,7 @@ Esup-Pod - Serializer for the VideoSuggestion model.
 
 from rest_framework import serializers
 
-from apps.featured_video.models import VideoSuggestion
+from src.apps.featured_video.models import VideoSuggestion
 
 
 class VideoSuggestionSerializer(serializers.ModelSerializer):
